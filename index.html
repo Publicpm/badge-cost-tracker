@@ -362,11 +362,11 @@ new Chart(document.getElementById('componentChart'), {
 const bomItems = [
   { cat:'电子料', name:'存储 2+16', base:50, trendKey:'storage', risk:'high', note:'12月报价¥356.2，较10月+10.2%；DRAM 4Q26合约价仍在高位，供应紧平衡延续。' },
   { cat:'电子料', name:'64G TF卡（客供）', base:20.3, trendKey:'tfcard', risk:'high', note:'12月报价¥40，较10月¥50回落20%；NAND现货11月回落约20%，但仍高于基准97%。' },
-  { cat:'电子料', name:'主控 SL8541E+SC2721G+SR3593A', base:70, current:82, risk:'mid', note:'8寸晶圆代工涨价5-20%，封测成本涨近30%。展锐平台供应相对稳定。' },
+  { cat:'电子料', name:'主控 SL8541E+SC2721G+SR3593A', base:70, current:82, risk:'mid', note:'2027年晶圆代工报价传涨10%-20%+；三星拟2030年前退出8英寸代工、台积电缩减成熟产能。' },
   { cat:'PCB', name:'PCB光板', base:8, trendKey:'pcb', risk:'high', note:'12月PCB持平¥18；CCL/铜箔成本仍处高位，年内累计涨幅较大。' },
   { cat:'电子料', name:'电子料及产测', base:32, trendKey:'cap', risk:'mid', note:'0201阻容12月¥45/万片，较10月+7.1%；MLCC价格仍在高位。' },
   { cat:'显示', name:'2.13寸水墨屏', base:18.6, current:24, risk:'low', note:'E Ink独占，MOQ 5-10K' },
-  { cat:'电池', name:'1800mA电池', base:10.8, current:13.5, risk:'mid', note:'碳酸锂续跌至12.05万/吨（10/9上海钢联），较8月底15.7万跌24%、较5月20万高点回落40%；电池成本压力明显缓解。' },
+  { cat:'电池', name:'1800mA电池', base:10.8, current:13.5, risk:'mid', note:'12月4日碳酸锂主连跌3.15%，中信证券下调2027年锂价预测至7-10万元/吨；电池成本压力缓解。' },
   { cat:'光学', name:'摄像头模组', base:12, current:13, risk:'low', note:'图源顺，CMOS供应充足' },
   { cat:'射频', name:'天线(LTE+三合一+分集)', base:2.53, current:2.53, risk:'low', note:'3月转产合同价，换厂需重新调试' },
   { cat:'声学', name:'喇叭+MIC', base:2, current:2.2, risk:'low', note:'小幅波动' },
@@ -415,23 +415,23 @@ document.getElementById('kpi-latest-delta').textContent = '↑ +' + fullDelta + 
 const risks = [
   {
     title: '🔴 存储芯片 2+16', cls:'risk-high',
-    text: '基准报价¥50涨至¥356.2（+612%）。12月较10月¥323.2继续上行10.2%。DRAM 4Q26合约价仍在高位，三星/SK海力士产能转向HBM，通用DRAM供给偏紧。'
+    text: '基准报价¥50涨至¥356.2（+612%）。12月较10月¥323.2继续上行10.2%。DRAM 4Q26合约价预计+20% QoQ，NAND现货11月回落约20%；通用DRAM供给仍偏紧。'
   },
   {
     title: '🟡 锂电池 1800mA', cls:'risk-mid',
-    text: '碳酸锂从20.5万高点回落至16.95万/吨（SMM 6月最新），电池成本略降至¥14.5。7月1日主力合约冲高至16.5万/吨涨超4%。'
+    text: '12月4日碳酸锂主连跌3.15%、氢氧化锂跌3.87%；中信证券下调2027年锂价预测至7-10万元/吨。电池成本压力继续缓解。'
   },
   {
     title: '🔴 PCB 光板', cls:'risk-high',
-    text: '建滔CCL年内多轮涨价，铜箔/电子布成本仍高。12月PCB持平¥18，较基准¥8上涨125%。'
+    text: '钨出口管制致AI PCB微钻价格涨近80%，铜价约10.06万元/吨、CCL/电子布成本仍高。12月PCB持平¥18，较基准¥8上涨125%。'
   },
   {
     title: '🟡 MLCC/电容', cls:'risk-mid',
-    text: '0201阻容12月报价¥45/万片，较10月¥42上涨7.1%，较基准¥22上涨104.5%。高容/小尺寸规格供应仍偏紧。'
+    text: '0201阻容12月报价¥45/万片，较10月¥42上涨7.1%，较基准¥22上涨104.5%。AI/高容MLCC订单排至2Q27，消费类现货回落，小尺寸规格仍偏紧。'
   },
   {
     title: '🟡 主控芯片 SL8541E', cls:'risk-mid',
-    text: '8英寸晶圆产能持续收缩，产能利用率攀升至85-90%，代工价格上调5-20%，封测成本涨幅接近30%。展锐平台供应相对稳定，但上游成本压力在传导。'
+    text: '2027年晶圆代工报价传涨10%-20%以上；三星拟2030年前退出8英寸代工、台积电缩减成熟产能。SL8541E上游成本压力延续。'
   },
   {
     title: '🔴 64G TF卡（客供）', cls:'risk-high',
@@ -439,11 +439,11 @@ const risks = [
   },
   {
     title: '🟢 水墨屏 2.13寸', cls:'risk-low',
-    text: 'E Ink元太科技独占电子纸技术，当前¥18.6（基准报价），市场¥15-22区间。COMPUTEX 2026展示新技术方向，短期内无涨价信号。'
+    text: '12月价格稳定在¥18.6-24区间，E Ink元太科技独占电子纸技术，MOQ 5-10K；短期无涨价信号。'
   },
   {
     title: '🟢 摄像头模组', cls:'risk-low',
-    text: '图源顺供应，CMOS图像传感器供应充足，思特威等国产厂商持续推出新品。价格基本稳定¥12→¥13。'
+    text: '12月价格稳定在¥12→13，图源顺供应，CMOS图像传感器供应充足，思特威等国产厂商持续供货。'
   },
 ];
 let riskHTML = '';
@@ -455,12 +455,16 @@ document.getElementById('riskCards').innerHTML = riskHTML;
 // ============ NEWS TABLE ============
 // 默认新闻（JSON加载失败时使用）
 const defaultNews = [
-  { comp:'存储', text:'威刚7/29停止DDR4报价、DDR5/NAND优先供大客户，群联恢复报价涨约10%视为NAND开涨信号；Q3 DRAM合约价环比预计+13~18%、NAND+10~15%，但涨幅较Q2收窄、涨势明显放缓（伯恩斯坦）。', src:'财联社/TrendForce/伯恩斯坦', time:'2026.08' },
-  { comp:'PCB/CCL', text:'建滔7/6再发调价函涨10~15%，年内多轮报价累计涨幅约270%；Resonac铜箔基板、三菱瓦斯高端PCB材料均涨30%，覆铜板单周最大涨幅10~20%，AI需求催生高阶CCL抢货潮。', src:'EET-China/财联社/捷配', time:'2026.08' },
-  { comp:'MLCC', text:"三星电机8/1 MLCC再涨30%（6月已涨20-30%）、太阳诱电9/1调价且难保原交期，国巨7/1全系列电容涨约50%——被动元件第三轮涨价潮；华强北高容料'一天一个价'、部分规格涨8倍。", src:'ESM China/21财经/同花顺', time:'2026.08' },
-  { comp:'电池', text:"碳酸锂8/28报153,000元/吨，同比+92%、月+4.79%，突破15万关口；储能拉动供需紧平衡，近半样本企业预计冲20万元/吨，锂电池'抢货潮'预期高涨。", src:'Trading Economics/证券时报/SMM', time:'2026.08' },
-  { comp:'晶圆代工/IC', text:'德州仪器7/1上调电源管理IC报价（一年内第四次），MPS等跟进；本轮由8英寸晶圆代工涨5-20%、封测成本涨近30%倒逼，而非终端需求驱动。', src:'证券时报/EET-China/TrendForce', time:'2026.08' },
-  { comp:'NOR Flash', text:'TrendForce：2026上半年NOR Flash/SLC NAND合约价累积涨幅破100%，NOR率先出现交期延长与配货（Allocation），下半年高容量仍看涨60%以上，结构性缺货延续至2028年。', src:'TrendForce/EET Taiwan', time:'2026.08' },
+  { comp:'存储', text:'集邦：4Q26 DRAM合约价预计环比上涨约20%，涨幅较Q2的80%、Q3的40%明显收窄，但供给仍紧', src:'TrendForce/工商时报', time:'2026.10.20' },
+  { comp:'存储', text:'NAND现货11月两周跌约20%，512Gb TLC wafer环比跌32%至14.30美元；现货与合约价差超过20%', src:'TrendForce/首尔经济日报', time:'2026.11.17' },
+  { comp:'存储', text:'12月初DRAM现货小幅回落：DDR4 16Gb跌1.34%、DDR5 16Gb跌1.19%，合约价仍在高位', src:'TrendForce', time:'2026.12.03' },
+  { comp:'PCB/CCL', text:'中国钨出口管制冲击微钻供应，AI PCB微钻价格涨近80%，全球约80%微钻产能集中在中国，供应链风险上升', src:'TrendForce/Nikkei', time:'2026.11.09' },
+  { comp:'PCB/CCL', text:'12月4日现货铜约10.06万元/吨、锡约33.75万元/吨，仍处高位，PCB/CCL成本压力未解', src:'生意社', time:'2026.12.04' },
+  { comp:'MLCC', text:'MLCC市场分化：AI/高容订单排至2Q27，消费类现货回落；0201阻容12月报价45元/万片，较10月上涨7.1%', src:'TrendForce/报价趋势表', time:'2026.12.04' },
+  { comp:'碳酸锂', text:'12月4日碳酸锂主连跌3.15%、氢氧化锂跌3.87%；中信证券下调2027年锂价预测至7-10万元/吨', src:'SMM/中信证券', time:'2026.12.04' },
+  { comp:'晶圆代工/电源IC', text:'2027年晶圆代工报价传涨10%-20%以上，ASIC/电源IC设计厂面临毛利率压力', src:'TrendForce/工商时报', time:'2026.11.17' },
+  { comp:'晶圆代工/电源IC', text:'三星拟2030年前退出8英寸代工，台积电亦缩减成熟制程产能，8英寸供需进一步收紧', src:'TrendForce/The Elec', time:'2026.11.03' },
+  { comp:'NOR/TF卡', text:'NAND现货11月回落约20%，64G TF卡12月报价降至40元，较10月50元下降20%，但仍高于基准97%', src:'TrendForce/报价趋势表', time:'2026.12.04' },
 ];
 
 function renderNews(newsArr) {
