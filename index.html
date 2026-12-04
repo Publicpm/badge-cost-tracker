@@ -60,7 +60,7 @@ tr:hover{background:rgba(59,130,246,.05)}
 <body>
 <div class="container">
 <h1>📟 胸牌记录仪 — 成本动态追踪</h1>
-<p class="subtitle">基于 BOM V2.7 + 最新成本拆解表 + 实时报价趋势（含 2026年7-8月实际报价） · 数据更新至 2026年10月27日</p>
+<p class="subtitle">基于 BOM V2.7 + 最新成本拆解表 + 实时报价趋势（含 2026年7-12月实际报价） · 数据更新至 2026年12月4日</p>
 
 <!-- KPI Cards -->
 <div class="grid grid-3">
@@ -141,7 +141,7 @@ tr:hover{background:rgba(59,130,246,.05)}
 
 <div class="footer">
   胸牌记录仪成本追踪系统 · 数据来源：BOM V2.7 / 最新成本拆解表 / 公开市场报价 · 仅供参考，实际采购以供应商报价为准<br>
-  生成时间：2026-11-08
+  生成时间：2026-12-04
 </div>
 </div>
 
@@ -155,7 +155,7 @@ const profitMargin = 20;
 const baselineFull = 295;       // 整机报价（用户确认）
 const tfcardCost = 17.5;       // 64G TF卡客供
 
-// 追踪物料的历史价格趋势（电子料报价趋势表 - 最新版, 含2026年7-8月实际报价）
+// 追踪物料的历史价格趋势（电子料报价趋势表 - 最新版, 含2026年7-12月实际报价）
 const trendData = [
   { date:'2025-09-25', label:'2025年9月25日', storage:79.67,  storage18:47.80,  pcb:8,    cap:22, tfcard:20.30, tfcard32:14.90 },
   { date:'2026-01-12', label:'2026年1月12日', storage:237.30, storage18:84.00,  pcb:10,   cap:27, tfcard:42.90, tfcard32:27.50 },
@@ -169,6 +169,7 @@ const trendData = [
 
 
   { date:'2026-10-27', label:'2026年10月27日', storage:323.17, storage18:186.00, pcb:18,   cap:42, tfcard:50.00, tfcard32:28.00 },
+  { date:'2026-12-04', label:'2026年12月4日',  storage:356.20, storage18:203.03, pcb:18,   cap:45, tfcard:40.00, tfcard32:25.80 },
 ];
 
 // 基准值（最新成本表）
@@ -263,20 +264,19 @@ new Chart(document.getElementById('totalCostChart'), {
       borderColor: '#ef4444',
       backgroundColor: 'rgba(239,68,68,.05)',
       fill: false, tension: 0.3, pointRadius: 4,
-      pointBackgroundColor: allLabels.map((_,i)=>i>=8?'#ef4444':'#ef4444'),
+      pointBackgroundColor: allLabels.map((_,i)=>i>= trendData.length?'#ef4444':'#ef4444'),
       segment: {
-        borderDash: ctx => ctx.p1DataIndex >= 8 ? [6,3] : undefined,
-        borderColor: ctx => ctx.p1DataIndex >= 8 ? '#ef4444' : '#ef4444',
+        borderDash: ctx => ctx.p1DataIndex >= trendData.length ? [6,3] : undefined,
+        borderColor: ctx => ctx.p1DataIndex >= trendData.length ? '#ef4444' : '#ef4444',
       }
-    },{
     },{ label: '保守场景 (¥)',
       data: allFullsLow,
       borderColor: '#22c55e',
       fill: false, tension: 0.3, pointRadius: 3,
       borderDash: [4,2],
       segment: {
-        borderDash: ctx => ctx.p1DataIndex >= 8 ? [6,3] : undefined,
-        borderColor: ctx => ctx.p1DataIndex >= 8 ? '#22c55e' : '#22c55e',
+        borderDash: ctx => ctx.p1DataIndex >= trendData.length ? [6,3] : undefined,
+        borderColor: ctx => ctx.p1DataIndex >= trendData.length ? '#22c55e' : '#22c55e',
       }
     },{
       label: '基准场景 (¥)',
@@ -284,11 +284,11 @@ new Chart(document.getElementById('totalCostChart'), {
       borderColor: '#3b82f6',
       backgroundColor: 'rgba(59,130,246,.1)',
       fill: true, tension: 0.3, pointRadius: 5,
-      pointBackgroundColor: allLabels.map((_,i)=>i>=8?'#f59e0b':'#3b82f6'),
-      pointBorderColor: allLabels.map((_,i)=>i>=8?'#f59e0b':'#3b82f6'),
+      pointBackgroundColor: allLabels.map((_,i)=>i>= trendData.length?'#f59e0b':'#3b82f6'),
+      pointBorderColor: allLabels.map((_,i)=>i>= trendData.length?'#f59e0b':'#3b82f6'),
       segment: {
-        borderDash: ctx => ctx.p1DataIndex >= 8 ? [6,3] : undefined,
-        borderColor: ctx => ctx.p1DataIndex >= 8 ? '#f59e0b' : '#3b82f6',
+        borderDash: ctx => ctx.p1DataIndex >= trendData.length ? [6,3] : undefined,
+        borderColor: ctx => ctx.p1DataIndex >= trendData.length ? '#f59e0b' : '#3b82f6',
       }
     },{
       label: '基准报价 (¥295)',
@@ -360,11 +360,11 @@ new Chart(document.getElementById('componentChart'), {
 // 基于最新成本表数据
 // 有trendKey的项，current自动从trendData最后一条取值，无需手动维护
 const bomItems = [
-  { cat:'电子料', name:'存储 2+16', base:50, trendKey:'storage', risk:'high', note:'DRAM危机持续！Q1合约价环比涨90-95%。三星/SK海力士产能转向HBM。' },
-  { cat:'电子料', name:'64G TF卡（客供）', base:20.3, trendKey:'tfcard', risk:'high', note:'NAND Q2合约价继续上涨。美光Q3营收414.6亿美元，存储供需紧平衡至2027年底。' },
+  { cat:'电子料', name:'存储 2+16', base:50, trendKey:'storage', risk:'high', note:'12月报价¥356.2，较10月+10.2%；DRAM 4Q26合约价仍在高位，供应紧平衡延续。' },
+  { cat:'电子料', name:'64G TF卡（客供）', base:20.3, trendKey:'tfcard', risk:'high', note:'12月报价¥40，较10月¥50回落20%；NAND现货11月回落约20%，但仍高于基准97%。' },
   { cat:'电子料', name:'主控 SL8541E+SC2721G+SR3593A', base:70, current:82, risk:'mid', note:'8寸晶圆代工涨价5-20%，封测成本涨近30%。展锐平台供应相对稳定。' },
-  { cat:'PCB', name:'PCB光板', base:8, trendKey:'pcb', risk:'high', note:'建滔年内第5次涨价+15%，间隔仅20天创最短纪录。年内累计超55%。' },
-  { cat:'电子料', name:'电子料及产测', base:32, trendKey:'cap', risk:'mid', note:'MLCC史诗级涨价！消费类涨15-20%，累计涨幅65%。0201规格缺货严重。' },
+  { cat:'PCB', name:'PCB光板', base:8, trendKey:'pcb', risk:'high', note:'12月PCB持平¥18；CCL/铜箔成本仍处高位，年内累计涨幅较大。' },
+  { cat:'电子料', name:'电子料及产测', base:32, trendKey:'cap', risk:'mid', note:'0201阻容12月¥45/万片，较10月+7.1%；MLCC价格仍在高位。' },
   { cat:'显示', name:'2.13寸水墨屏', base:18.6, current:24, risk:'low', note:'E Ink独占，MOQ 5-10K' },
   { cat:'电池', name:'1800mA电池', base:10.8, current:13.5, risk:'mid', note:'碳酸锂续跌至12.05万/吨（10/9上海钢联），较8月底15.7万跌24%、较5月20万高点回落40%；电池成本压力明显缓解。' },
   { cat:'光学', name:'摄像头模组', base:12, current:13, risk:'low', note:'图源顺，CMOS供应充足' },
@@ -415,7 +415,7 @@ document.getElementById('kpi-latest-delta').textContent = '↑ +' + fullDelta + 
 const risks = [
   {
     title: '🔴 存储芯片 2+16', cls:'risk-high',
-    text: '基准报价¥50涨至¥322.8（+546%）。DRAM危机持续，Q1合约价环比涨90-95%。三星/SK海力士产能转向HBM，通用DRAM供给严重紧缩。8月实际报价较7月已开始回落。'
+    text: '基准报价¥50涨至¥356.2（+612%）。12月较10月¥323.2继续上行10.2%。DRAM 4Q26合约价仍在高位，三星/SK海力士产能转向HBM，通用DRAM供给偏紧。'
   },
   {
     title: '🟡 锂电池 1800mA', cls:'risk-mid',
@@ -423,11 +423,11 @@ const risks = [
   },
   {
     title: '🔴 PCB 光板', cls:'risk-high',
-    text: '建滔CCL年内已涨价5次累计超55%！铜箔HVLP4被NVIDIA抢购，2026年缺口1500吨。电子布翻倍暴涨，T-glass缺口超40%。PCB价格从¥8涨至¥16（+100%）。'
+    text: '建滔CCL年内多轮涨价，铜箔/电子布成本仍高。12月PCB持平¥18，较基准¥8上涨125%。'
   },
   {
     title: '🟡 MLCC/电容', cls:'risk-mid',
-    text: 'MLCC史诗级涨价潮！消费类涨15-20%，累计涨幅65%。0201规格104缺货严重，村田/三星电机稼动率90%+。7月日系厂商第二轮涨价即将落地。华强北多款高端型号断货。'
+    text: '0201阻容12月报价¥45/万片，较10月¥42上涨7.1%，较基准¥22上涨104.5%。高容/小尺寸规格供应仍偏紧。'
   },
   {
     title: '🟡 主控芯片 SL8541E', cls:'risk-mid',
@@ -435,7 +435,7 @@ const risks = [
   },
   {
     title: '🔴 64G TF卡（客供）', cls:'risk-high',
-    text: '顾硕电子客供，MOQ 350。价格从¥20.3涨至¥52（+156%）。NAND Q2合约价继续上涨，美光Q3营收414.6亿美元创新高，存储供需紧平衡至2027年底。'
+    text: '顾硕电子客供，MOQ 350。12月报价¥40，较10月¥50回落20%，较基准¥20.3仍高97%。NAND现货11月回落约20%，供需仍处紧平衡。'
   },
   {
     title: '🟢 水墨屏 2.13寸', cls:'risk-low',
